@@ -747,6 +747,7 @@ SHARED_INFRA_RULE=${SHARED_INFRA_RULE%$'\n'}
 IFS= read -r -d '' SHARED_NO_CD_RULE <<'EOF' || true
 8. Never start a shell command with `cd`, and never run a search whose path depends on the current directory.
    Use absolute paths, `git -C <abs>`, or a `( cd <abs> && ... )` subshell.
+   Read and search code with your harness's file-reading and search tools, and keep shell commands plain and single-purpose: no zsh-only expansions, no loops over command substitutions, and no long chained one-liners, because a command the harness cannot parse raises a permission prompt that halts you until a human answers.
    Pass this rule to every sub-agent you launch.
 EOF
 SHARED_NO_CD_RULE=${SHARED_NO_CD_RULE%$'\n'}

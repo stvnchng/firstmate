@@ -1886,6 +1886,7 @@ test_crewmate_scaffolds_forbid_pool_administration() {
   [ -n "$ship_cd_rule" ] || fail "ship brief emitted no leading-cd rule"
   [ "$ship_cd_rule" = "$scout_cd_rule" ] \
     || fail "scout brief leading-cd rule is missing or differs from the ship brief"
+  assert_grep "keep shell commands plain and single-purpose" "$brief" "scout brief lost the plain-shell-command rule"
   assert_grep "every sub-agent you launch" "$brief" "scout brief did not pass the leading-cd rule to sub-agents"
 
   # The daemon half of the rule survived the fold.
