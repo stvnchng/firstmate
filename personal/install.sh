@@ -2,7 +2,8 @@
 # Sets up a firstmate checkout cloned from this fork with my preferences, in one step:
 #   git clone https://github.com/stvnchng/firstmate.git && cd firstmate && personal/install.sh
 #
-# 1. Installs captain.md as data/captain.md and CLAUDE.md as ~/.claude/CLAUDE.md. An existing file
+# 1. Installs captain.md as data/captain.md, CLAUDE.md as ~/.claude/CLAUDE.md and brief-include.md as
+#    config/brief-include.md (standing rules added to every worker's instructions). An existing file
 #    is kept unless you pass --update, which saves it as <file>.bak-<time> before replacing it.
 # 2. Points the checkout at upstream firstmate so /updatefirstmate keeps working: this fork's main
 #    carries the personal/ folder on top of upstream, so a checkout that followed it could never
@@ -68,6 +69,7 @@ install_file() {
 
 install_file captain.md "$root/data/captain.md"
 install_file CLAUDE.md "$HOME/.claude/CLAUDE.md"
+install_file brief-include.md "$root/config/brief-include.md"
 
 # Follow upstream for updates. Only a checkout still sitting exactly on the fork's main with no local
 # changes is moved; anything else is left alone with a note.

@@ -4,6 +4,7 @@ Portable working preferences, so a firstmate session on any machine behaves the 
 
 - `captain.md`: how I want to be worked with. Installed as `data/captain.md`, which firstmate reads at every session start.
 - `CLAUDE.md`: my coding rules. Installed as `~/.claude/CLAUDE.md`, which every Claude Code session loads, workers included.
+- `brief-include.md`: standing rules added to every worker's instructions (a self-check against `CLAUDE.md`, refute before reporting, decide clear calls). Installed as `config/brief-include.md`.
 
 ## New machine
 
