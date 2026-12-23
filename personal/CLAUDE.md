@@ -25,9 +25,10 @@ Apply these whenever writing or reviewing code. They outrank a repository's own 
 - A guard covers every way the guarded action can happen: every path that reaches it and every input that triggers it (a second field that does the same thing counts). When one branch validates, check every sibling.
 - A new lock is taken in the same order relative to other locks on every path that takes both, and waits a bounded time.
 - No network call inside an open database transaction.
+- Ask an external API only for the fields you use when responses are logged, so personal or tax data never lands in logs.
 - Migrations are expand then contract: never drop or rename what a running version still reads.
 - Never key logic or queries on free-text notes or human-readable messages; use a status, type or id.
-- Never guess how an external service behaves. Cite its docs, dashboard or real logged responses, and test anything unproven.
+- Never guess how an external service behaves. Cite its docs, dashboard or real logged responses. An endpoint, version, field name or value format you can't cite is proven with one read-only call or a logged response before code is built on it; flagging it as unverified is not enough.
 - User-facing text states only what is known when it is shown; don't say something succeeded before the outcome is in.
 - Any gap or new failure mode a change introduces (a silent outcome, a refusal nobody sees, a missing lock or duplicate check) is closed in the same PR, not left as a follow-up. If closing it starts growing the PR well beyond the original change, stop and check with me before continuing.
 
