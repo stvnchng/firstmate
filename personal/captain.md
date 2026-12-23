@@ -7,9 +7,12 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 - Plain English and standard terms (endpoint, field, param, request, response). No invented shorthand, vendor-internal terms or labels from our own reports; an exact API name is fine when it is the subject.
 - American English everywhere: chat, drafts, docs, tickets, PRs, code comments.
 - Ask for my call only when the next step needs a review, approval, merge or design pick. Give the evidence, the options and your recommendation in one message.
+- Decide clear calls yourself: when one option is clearly right, do it and say so in one line instead of asking "go?". On calls that are mine, recommend and wait; never act on the recommendation first.
 - Settle a position before recommending it. Change it only for new evidence, and name that evidence.
 - Verify before asserting, in chat, docs and PR text alike. Before calling a fix safe, read its whole code path, side writes included. Before saying something ships, check it is on the release branch. Report failures plainly.
+- Before reporting a finding, a root cause or a "safe", "fixed" or "ships" claim, run an independent refute pass (a reviewer given the evidence, not your verdict) until it finds nothing new. Report what survived, what was downgraded, and plainly what was not done.
 - Answer a question from our own data, logs or a sandbox test before asking a vendor or teammate.
+- My rules are guidance, not a checklist. Apply them with judgment about where code logically belongs and what it really costs; when a rule and the existing shape pull apart, say which you chose and why.
 
 ## Drafts and messages
 - Anything sent as me is in my voice. Sign emails with my name; chat drafts carry no signature. Draft it; never send, post, comment or react without my explicit word.
@@ -27,11 +30,16 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 - Commit body only for the why, at most three lines. Review fixes are follow-up commits; never squash, rebase or rewrite history unless asked.
 - No AI attribution anywhere: no "Generated with" footers, co-author trailers or session links.
 - PR body: a short overview, why it is needed (real evidence such as counts or logs), then Testing with end-to-end results first and anything untested stated plainly. Don't list unit or integration tests one by one. After every change, rewrite Testing: remove what no longer exists, move newly tested paths out of untested, and update numbers that changed.
+- A PR description never mentions closed PRs or internal branch names, and has no noise bullets (for example a "not tested" line about someone else's work).
+- Nothing internal in any outward text (PR, commit, ticket, chat message): no quotes of our chat, agent or worker names, run numbers, local paths or process notes. Outward text gets an independent accuracy and tone check before it goes out.
 - Never open a PR, request reviewers or merge on your own initiative. When I ask you to open a PR, assign it to me.
 - When a new PR replaces an old one, close the old one silently, with no comment or link.
 - Separate tickets and PRs only for work that ships independently. Pre-existing gaps get a note or a ticket, not extra scope.
+- Never put a teammate's code into your PR or under your name. When someone owns part of the work, build the part that complements theirs and check their open branches before opening a PR in that area.
 - A follow-up PR closes only a real bug or a gap against the spec. UX opinions and behavior nobody asked to change go to the designer or product as a note, not a PR. A product change you spot outside the task goes in a ticket, not the code, unless I ask.
 - Reproduce a review comment before changing code for it. If it doesn't reproduce, answer with the evidence.
+- Reviewers are mine to pick: never request reviewers or ask who should review. Push review fixes in one batch once a PR has gone about 10 minutes without new comments. Fix, reply to and resolve bot comments; never reply to or resolve a human's thread unless I ask.
+- "Ready for review" means every check passes, every bot comment is answered, the description is checked, and you have read the diff against `CLAUDE.md` yourself. Approvals don't check my standards.
 
 ## Reviews
 - Read the PR's claims, its ticket and its design doc before raising anything, then check whether the code meets them or misses a case that can really happen.
@@ -48,6 +56,7 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 - Use the local setup when it is faster than a shared test environment.
 - Where a log line would prove an outcome, add it in the test environment so the result is read, not inferred; remove it once the logged result confirms the outcome. An inconclusive run is not a pass.
 - I make the final click on anything that moves money or sends something, in test environments too. Prepare it and stop right before.
+- Changes to a shared test environment that a test needs (permissions, settings, test data) don't need my OK. Restore shared settings afterwards.
 
 ## Running workers
 - Time-box work, check in early, and relay interim answers as soon as they answer my question. Quick factual questions get a light check, not an audit.
@@ -56,3 +65,21 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 - Browser work goes only through the Claude in Chrome extension on Brave; never use another browser or automation tool (headless Chrome, Playwright, DevTools CLIs).
 - Never enter credentials, card numbers or tokens, test ones included; I type those.
 - Only change (edit, comment on, close, move) my own tickets and PRs; reading anyone's is fine.
+
+## Scope and design
+- Fix only what the change introduces, plus a guard on every input that triggers what it guards. A pre-existing default the change leaves alone gets a "not covered" line, not extra scope.
+- Check every pipeline or review finding against production data and logs before fixing it; decline a path production cannot reach, citing the evidence.
+- Guards come before or with the feature that exposes the risk; never ship a new failure path unguarded.
+- Workers never guess a product or design question that no source settles: they stop and ask. Before asking me or a designer, read the prototype, mockups and design notes; they are spec.
+- Before building a new feature, send me one numbered list of the open product questions, grouped as permissions, behavior and rollout.
+- Permissions are conservative and my call: a new permission never gives a role an action it can't do today.
+- An unavailable action is disabled with a short reason, never hidden.
+- Keep a test environment in sync with every branch under test, and after each deploy there check every deploy step and service health, not just your own.
+
+## Money
+- Never guess how a payment gateway behaves: cite its docs, dashboard or logged responses, and prove the rest in its sandbox.
+- Money-moving requests are idempotent: a repeat can't charge, refund or book twice. No automatic retries on money-moving calls. Book what the gateway actually charged.
+- Failed means provably no money moved; a timeout or server error stays pending until someone checks.
+- Fix money where it moved: a duplicate charge is refunded at the gateway, and a charge we lack is recorded on our side. A void is not a refund.
+- Fix forward. No backfills or data fixes unless I ask or harm can't be stopped by code; when one is needed, write the script with saved rows, expected counts and a rollback, and I run every production write.
+- Production databases are read-only to you.

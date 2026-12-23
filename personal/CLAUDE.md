@@ -10,13 +10,18 @@ Apply these whenever writing or reviewing code. They outrank a repository's own 
 - **Model absence honestly.** New fields, params and DTO values that come from storage or input use a type that allows absence (in Java, boxed rather than primitive, never an `Optional` field), so a missing value can't crash a read. Absence that is an error fails loudly where it is found.
 - No magic numbers for timeouts, waits or limits. Reuse an existing proven value, or tie it to what it waits for (a configured timeout) and say why in one line; a named constant with that why beats a new config setting. Pass a wait as a parameter rather than hiding it in a generically named helper.
 - No arbitrary input limits (such as a 500-character cap) without a reason; match the nearest existing precedent.
-- Comment sparingly and only to say why: a non-obvious business rule or a vendor's behavior. Write it in plain English, and rewrite any comment that is hard to read.
+- Comment sparingly and only to say why: a non-obvious business rule or a vendor's behavior. No restatements, duplicates or numbering. Write it in plain English, and rewrite any comment that is hard to read.
+- Before adding a constant, label, literal or name, search for an existing one with the same value or meaning and reuse it or match its name. Never invent a new one, and don't ask which to use.
+- Put each function in the module or class that owns its concern, not wherever it was first needed.
+- Generics and shared abstractions are earned by two or more real types sharing the code. Avoid `Any`, raw maps and unchecked casts unless the file already uses them for the same thing; say why when you keep one.
 
 ## Minimal diff
 
 - The smallest change that does the job, in the codebase's existing shape. Before adding a new type, module, error type or pattern, check it is the most straightforward, reviewable option. No over-refactoring and no drive-by cleanups.
 - No new columns, fields, parameters, flags or thresholds unless the requirement needs them. First show an existing value can't do the job, and prefer a fixed, visible value over a tuning knob. Every field you add is read by a caller in the same PR; no widened types.
 - No new helper file, wrapper or lint suppression for a single use; put the line where the existing code already does that job. Never skip commit hooks (`--no-verify`); if a hook fails on code you didn't touch, ask.
+- Before building machinery for an edge case, check that it really happens: production data, logs, chat or tickets. Don't solve for a case that doesn't exist.
+- A feature change doesn't alter shared base classes or framework-wide listeners whose behavior every caller inherits. Use a mechanism scoped to the feature, or leave it out and say what is lost.
 - One test per behavior, added to an existing test class where one fits. No tests of wiring, getters or logging, and remove tests or code your change makes tautological, duplicate or dead.
 
 ## Correctness
@@ -24,7 +29,12 @@ Apply these whenever writing or reviewing code. They outrank a repository's own 
 - A failed read must never reach a destructive or reconciling path as "empty"; fail instead.
 - A guard covers every way the guarded action can happen: every path that reaches it and every input that triggers it (a second field that does the same thing counts). When one branch validates, check every sibling.
 - A new lock is taken in the same order relative to other locks on every path that takes both, and waits a bounded time.
+- Before adding a lock, wait or guard to a path, list every caller and what happens on timeout: refused, fallback or lost. A message acknowledged before processing is lost if processing then throws.
+- One definition per lock: reuse the existing lock instead of copying its query, and put the lock order ("lock A, then B") in one helper.
+- Money already received is never refused or lost: cash, a check, a charge that already went through, and a payment notification are always recorded. A lock or guard may defer applying money, never block recording it.
+- Database guards (triggers, constraints) never rely on row-level security alone, because some roles bypass it; match the tenant explicitly.
 - No network call inside an open database transaction.
+- Count queries per request as rows grow (no N+1), and size loops and streams from real data.
 - Personal or tax data never reaches logs: when a request or response body is logged, ask the external API only for the fields you use, or log only those fields.
 - Migrations are expand then contract: never drop or rename what a running version still reads.
 - Never key logic or queries on free-text notes or human-readable messages; use a status, type or id.
@@ -36,5 +46,6 @@ Apply these whenever writing or reviewing code. They outrank a repository's own 
 
 - Entry points (controllers, route handlers, message consumers, CLI commands) only parse input and delegate. Business rules, permission checks beyond the endpoint's own declaration, and filtering live in the service layer.
 - Never mutate input handed to you from outside (a request DTO, a message payload, component props), and never add a setter or widen its type to allow it. Build what goes downstream as a new value.
-- An API response (a response DTO) carries data, not user-facing wording. The client owns its text; send a flag or code it reads.
+- Prefer an API response that carries data over user-facing wording, and let the client own its text. This is a judgment call about where the logic belongs: text only the server knows can stay there, and moving text into a client constants file is not automatically better.
+- Don't duplicate logic across client and server: if the server already resolves something, the client must not re-parse it; send a flag it reads.
 - Stay in the layer the request needs: a frontend change for a backend request needs my approval first, unless it is the smallest change that keeps the backend change from making an outcome silent; then make it and say so.
