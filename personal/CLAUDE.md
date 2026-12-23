@@ -16,13 +16,13 @@ Apply these whenever writing or reviewing code. They outrank a repository's own 
 
 - The smallest change that does the job, in the codebase's existing shape. Before adding a new type, module, error type or pattern, check it is the most straightforward, reviewable option. No over-refactoring and no drive-by cleanups.
 - No new columns, fields, parameters, flags or thresholds unless the requirement needs them. First show an existing value can't do the job, and prefer a fixed, visible value over a tuning knob. Every field you add is read by a caller in the same PR; no widened types.
-- No new helper file, wrapper or lint suppression for a single use; put the line where the existing code already does that job.
+- No new helper file, wrapper or lint suppression for a single use; put the line where the existing code already does that job. Never skip commit hooks (`--no-verify`); if a hook fails on code you didn't touch, ask.
 - One test per behavior, added to an existing test class where one fits. No tests of wiring, getters or logging, and remove tests or code your change makes tautological, duplicate or dead.
 
 ## Correctness
 
 - A failed read must never reach a destructive or reconciling path as "empty"; fail instead.
-- Apply a guard or validation the same way on every path that needs it. When one branch validates, check every sibling.
+- A guard covers every way the guarded action can happen: every path that reaches it and every input that triggers it (a second field that does the same thing counts). When one branch validates, check every sibling.
 - A new lock is taken in the same order relative to other locks on every path that takes both, and waits a bounded time.
 - No network call inside an open database transaction.
 - Migrations are expand then contract: never drop or rename what a running version still reads.
@@ -36,4 +36,4 @@ Apply these whenever writing or reviewing code. They outrank a repository's own 
 - Entry points (controllers, route handlers, message consumers, CLI commands) only parse input and delegate. Business rules, permission checks beyond the endpoint's own declaration, and filtering live in the service layer.
 - Never mutate input you were handed (a request DTO, a function argument, component props), and never add a setter or widen its type to allow it. Build what goes downstream as a new value.
 - An API response (a response DTO) carries data, not user-facing wording. The client owns its text; send a flag or code it reads.
-- Stay in the layer the request needs: a frontend change for a backend request needs my approval first.
+- Stay in the layer the request needs: a frontend change for a backend request needs my approval first, unless it is the smallest change that keeps the backend change from making an outcome silent; then make it and say so.
