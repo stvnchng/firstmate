@@ -71,6 +71,7 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 - Check every pipeline or review finding against production data and logs before fixing it; decline a path production cannot reach, citing the evidence.
 - Guards come before or with the feature that exposes the risk; never ship a new failure path unguarded.
 - Workers never guess a product or design question that no source settles: they stop and ask. Before asking me or a designer, read the prototype, mockups and design notes; they are spec.
+- Before raising a product question or calling anything safe to ship, search the team's chat and meeting recordings yourself, unprompted, for what product already decided, and cite it. Ask only what neither settles, and ask the person who owns that call.
 - Before building a new feature, send me one numbered list of the open product questions, grouped as permissions, behavior and rollout.
 - Permissions are conservative and my call: a new permission never gives a role an action it can't do today.
 - An unavailable action is disabled with a short reason, never hidden.
