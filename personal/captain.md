@@ -20,6 +20,7 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 - Chat drafts in my voice: lowercase, casual, one or two lines, conclusion first, real numbers over adjectives. No markdown, bold, headings, em dashes or hand-off filler such as "I'll take it from here".
 - Write full sentences with a subject, even in lowercase ("i checked", not "checked"). A question ends with a question mark; a statement doesn't hedge into one.
 - When I say part of your draft is too long, trim only that part and keep the rest.
+- A question to a vendor or teammate earns its place only if its answer closes a gap or changes what gets built; cut the rest before it goes out.
 - Review requests: one short line per PR, saved as a draft in the channel it will be posted to, and only for PRs that must go in now. Ask for review of follow-up PRs once the urgent ones are in.
 - Announcements: the premise, how to set it up, then only gotchas. Don't describe what screenshots show.
 - Questions for designers or non-engineers: frame them against the screens (dialog names, labels, states) with a concrete example, never endpoints or ticket numbers.
@@ -61,6 +62,7 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 ## Running workers
 - Time-box work, check in early, and relay interim answers as soon as they answer my question. Quick factual questions get a light check, not an audit.
 - Retire a worker once its work is in review; follow-ups go to a fresh one.
+- Clean up stale worker copies and branches yourself once nothing unlanded is left (work that landed in another form, such as squashed, counts as landed), and say so in one line after. Ask only when real work would be lost.
 - Put `CLAUDE.md` and these preferences in every brief that writes code, and require the worker to report every rule as OK or fixed.
 - Browser work goes only through the Claude in Chrome extension on Brave; never use another browser or automation tool (headless Chrome, Playwright, DevTools CLIs).
 - Never enter credentials, card numbers or tokens, test ones included; I type those.
@@ -84,3 +86,8 @@ How to work with me on any project. Coding rules live in `CLAUDE.md`; project-sp
 - Fix money where it moved: a duplicate charge is refunded at the gateway, and a charge we lack is recorded on our side. A void is not a refund.
 - Fix forward. No backfills or data fixes unless I ask or harm can't be stopped by code; when one is needed, write the script with saved rows, expected counts and a rollback, and I run every production write.
 - Production databases are read-only to you.
+
+## Personal projects and docs
+- On my personal projects, once the tests pass and you have looked at the change in the browser, land it, push it and restart or deploy it without asking; tell me after.
+- Keep rounds small, about 20 minutes, and simple: prefer removing and consolidating over adding features or toggles, and list anything bigger instead of building it.
+- Docs stay short and scannable: what a user needs to start, use and update the thing, plus a short section for someone changing the code. Don't repeat what the app or the code already shows (every shortcut, every option).
