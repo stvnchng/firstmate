@@ -11,7 +11,7 @@ Apply these whenever writing or reviewing code. They outrank a repository's own 
 - No magic numbers for timeouts, waits or limits. Reuse an existing proven value, or tie it to what it waits for (a configured timeout) and say why in one line; a named constant with that why beats a new config setting. Pass a wait as a parameter rather than hiding it in a generically named helper.
 - No arbitrary input limits (such as a 500-character cap) without a reason; match the nearest existing precedent.
 - Comment sparingly and only to say why: a non-obvious business rule or a vendor's behavior. No restatements, duplicates or numbering. Write it in plain English, and rewrite any comment that is hard to read.
-- Before adding a constant, label, literal or name, search for an existing one with the same value or meaning and reuse it or match its name. Never invent a new one, and don't ask which to use.
+- Before adding a constant, label, literal or name, search for an existing one with the same value or meaning and reuse it or match its name. Never invent a new one, and don't ask which to use. On screen, the existing name is the one people know from common apps: call a control or a thing by the standard name those apps give it (Settings, Sign in, Share, Duplicate), not a description of what it does, even an accurate one ("Change how it works" for Settings). Change a label only when it is unclear, wrong or inconsistent.
 - Put each function in the module or class that owns its concern, not wherever it was first needed.
 - Generics and shared abstractions are earned by two or more real types sharing the code. Avoid `Any`, raw maps and unchecked casts unless the file already uses them for the same thing; say why when you keep one.
 
