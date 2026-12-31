@@ -121,6 +121,8 @@
 # reader, so a quoted `Captain:` sample is never authorized intent.
 # Previously stored speaker labels remain readable for compatibility only.
 # Never scrub literal examples or other content the captain actually supplied.
+# no-mistakes publishes --intent in the PR description unless its config sets
+# intent.publish_intent: false; set that so the captain's chat stays private.
 # The string passed must be self-sufficient - it plus the codebase reconstructs
 # roughly the same specification - so a report, decision, or PR the intent
 # refers to is written into it as substance, never left as a pointer.
@@ -740,6 +742,7 @@ EOF
       fm_nm_driving_block "$forge"
       cat <<EOF
 
+If the project reports no checks at all once the pr step has passed (\`$forge_cli pr checks <number>\` exits 1 with none listed), the ci step would only wait: stop the run with \`no-mistakes axi abort\` and treat that passed pr step as CI green.
 After /no-mistakes reports CI green (the CI-ready return point - do not wait for it to keep monitoring in the background until merge), read the PR back from the forge and confirm it is not a draft $draft_check
 A draft cannot be merged, so a done report on one leaves the merge unasked.
 Then append \`done [at=<epoch>]: PR {url} checks green\` and stop. You are finished.
